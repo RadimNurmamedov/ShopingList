@@ -1,0 +1,9 @@
+package com.lavalama.shopinglist.domain
+
+class DeleteShopItemUseCase(
+    private val shopListRepository: ShopListRepository
+) {
+    fun deleteItem(shopItem: ShopItem) {
+        shopListRepository.deleteItem(shopItem)
+    }
+}
