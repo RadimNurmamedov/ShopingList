@@ -1,13 +1,15 @@
 package com.lavalama.shopinglist.domain
 
-interface ShopListRepository {
-    fun addItem(shopItem: ShopItem)
+import androidx.lifecycle.LiveData
 
-    fun deleteItem(shopItem: ShopItem)
+interface ShopListRepository {
+    fun addShopItem(shopItem: ShopItem)
+
+    fun deleteShopItem(shopItem: ShopItem)
 
     fun editShopItem(shopItem: ShopItem)
 
     fun getShopItem(shopItemId: Int): ShopItem
 
-    fun getList(): List<ShopItem>
+    fun getList(): LiveData<List<ShopItem>>
 }
