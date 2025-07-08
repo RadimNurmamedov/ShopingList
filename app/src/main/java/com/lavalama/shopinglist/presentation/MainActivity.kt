@@ -3,6 +3,7 @@ package com.lavalama.shopinglist.presentation
 import android.os.Bundle
 import android.util.Log
 import android.util.Log.d
+import android.widget.Button
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -10,6 +11,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.lavalama.shopinglist.R
 
 class MainActivity : AppCompatActivity() {
@@ -22,6 +24,11 @@ class MainActivity : AppCompatActivity() {
         setupRecyclerView()
         viewModel.shopList.observe(this) {
             adapter.submitList(it)
+        }
+        val buttAddItem = findViewById<FloatingActionButton>(R.id.button_add_shop_item)
+        buttAddItem.setOnClickListener{
+            val intent = ShopItemActivity.newIntentAddItem(this)
+            startActivity(intent)
         }
     }
 
@@ -36,10 +43,10 @@ class MainActivity : AppCompatActivity() {
 
     fun setupLongClickListener() {
         adapter.onShopItemLongClickListener = {
-            viewModel.editShopItem(it)
+            val intent = ShopItemActivity.newIntentEditItem(this, it.id)
+            startActivity(intent)
         }
     }
-
     fun setupClickListener() {
         adapter.onShopItemClickListener = {
             viewModel.editShopItem(it)
