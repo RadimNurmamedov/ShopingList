@@ -19,6 +19,8 @@ import com.lavalama.shopinglist.domain.ShopItem
 
 class ShopItemFragment(): Fragment() {
 
+    private lateinit var onEditingFinishedListener: OnEditingFinishedListener
+
     private lateinit var viewModel: ShopItemViewModel
     private lateinit var tilName: TextInputLayout
     private lateinit var tilCount: TextInputLayout
@@ -29,6 +31,15 @@ class ShopItemFragment(): Fragment() {
 
     private var screenMode: String = MODE_UNKNOWN
     private var shopItemId: Int = ShopItem.UNDEFINED_ID
+
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
+        if (context is OnEditingFinishedListener){
+            onEditingFinishedListener = context
+        } else {
+            throw RuntimeException("Activity must implement OnEditingFinishedListener")
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -74,9 +85,6 @@ class ShopItemFragment(): Fragment() {
     }
 
     private fun observeViewMode() {
-        Log.d("LOG", "observeViewMode")
-
-
         viewModel.errorInputCount.observe(viewLifecycleOwner) {
             val message = if (it) {
                 getString(R.string.error_input_count)
@@ -94,14 +102,11 @@ class ShopItemFragment(): Fragment() {
             etName.error = message
         }
         viewModel.shouldCloseScreen.observe(viewLifecycleOwner) {
-            activity?.onBackPressed()
+            onEditingFinishedListener.onEditingFinished()
         }
     }
 
     private fun launchRightMode() {
-        Log.d("LOG", "launchRightMode")
-
-
         when (screenMode) {
             MODE_EDIT -> launchEditMode()
             MODE_ADD -> launchAddMode()
@@ -110,9 +115,6 @@ class ShopItemFragment(): Fragment() {
     }
 
     private fun launchEditMode() {
-        Log.d("LOG", "launchEditMode")
-
-
         viewModel.getShopItem(shopItemId)
         viewModel.shopItem.observe(viewLifecycleOwner) {
             etName.setText(it.name)
@@ -125,20 +127,12 @@ class ShopItemFragment(): Fragment() {
     }
 
     private fun launchAddMode() {
-        Log.d("LOG", "launchAddMode")
-
-
         buttonSave.setOnClickListener {
             viewModel.addShopItem(etName.text?.toString(), etCount.text?.toString())
         }
     }
 
-
-
     private fun parseParams() {
-        Log.d("LOG", "parseParams")
-
-
         val args= requireArguments()
         if (!args.containsKey(SCREEN_MODE)) throw RuntimeException("Param screen mode is absent")
 
@@ -152,13 +146,15 @@ class ShopItemFragment(): Fragment() {
         }
     }
     private fun initViews(view: View) {
-        Log.d("LOG", "initViews")
-
         tilName = view.findViewById<TextInputLayout>(R.id.til_name)
         tilCount = view.findViewById<TextInputLayout>(R.id.til_count)
         etName = view.findViewById<EditText>(R.id.ed_name)
         etCount = view.findViewById<EditText>(R.id.ed_count)
         buttonSave = view.findViewById<Button>(R.id.save_button)
+    }
+
+    interface OnEditingFinishedListener{
+        fun onEditingFinished()
     }
 
     companion object {
@@ -169,8 +165,6 @@ class ShopItemFragment(): Fragment() {
         private const val MODE_UNKNOWN = ""
 
         fun newInstanceAddItem(): Fragment{
-            Log.d("LOG", MODE_ADD)
-
             return ShopItemFragment().apply {
                 arguments = Bundle().apply {
                     putString(SCREEN_MODE, MODE_ADD)
@@ -179,7 +173,6 @@ class ShopItemFragment(): Fragment() {
         }
 
         fun newInstanceEditItem(shopItemId: Int): Fragment{
-            Log.d("LOG", MODE_EDIT)
             return ShopItemFragment().apply {
                 arguments = Bundle().apply {
                     putString(SCREEN_MODE, MODE_EDIT)

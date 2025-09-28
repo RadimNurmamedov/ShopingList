@@ -4,11 +4,12 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.lavalama.shopinglist.R
 import com.lavalama.shopinglist.domain.ShopItem
 
-class ShopItemActivity: AppCompatActivity() {
+class ShopItemActivity: AppCompatActivity(), ShopItemFragment.OnEditingFinishedListener {
     private var screenMode: String = MODE_UNKNOWN
     private var shopItemId: Int = ShopItem.UNDEFINED_ID
 
@@ -47,6 +48,12 @@ class ShopItemActivity: AppCompatActivity() {
             .replace(R.id.shop_item_container, fragment)
             .commit()
     }
+
+    override fun onEditingFinished() {
+        finish()
+        Toast.makeText(this, "Success", Toast.LENGTH_SHORT).show()
+    }
+
     companion object {
         private const val EXTRA_SCREEN_MODE = "extra_mode"
         private const val EXTRA_SHOP_ITEM_ID = "extra_shop_item_id"
