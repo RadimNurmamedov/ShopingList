@@ -48,7 +48,6 @@ class ShopItemViewModel: ViewModel() {
         }
     }
 
-
     fun editShopItem(inputName: String?, inputCount: String?) {
         val name = parseName(inputName)
         val count = parseCount(inputCount)
@@ -61,8 +60,6 @@ class ShopItemViewModel: ViewModel() {
             }
         }
     }
-
-
 
     private fun parseName(inputName: String?): String {
         return inputName?.trim() ?: ""
@@ -95,5 +92,4 @@ class ShopItemViewModel: ViewModel() {
     private fun finishWork(){
         _shouldCloseScreen.value = Unit
     }
-
 }

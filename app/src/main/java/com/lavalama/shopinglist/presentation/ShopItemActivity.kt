@@ -4,18 +4,23 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
+import android.view.LayoutInflater
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.lavalama.shopinglist.R
+import com.lavalama.shopinglist.databinding.ActivityShopItemBinding
 import com.lavalama.shopinglist.domain.ShopItem
 
 class ShopItemActivity: AppCompatActivity(), ShopItemFragment.OnEditingFinishedListener {
     private var screenMode: String = MODE_UNKNOWN
     private var shopItemId: Int = ShopItem.UNDEFINED_ID
+    lateinit var binding: ActivityShopItemBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_shop_item)
+        binding = ActivityShopItemBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
         parseIntent()
         if (savedInstanceState == null){
             launchRightMode()
@@ -45,7 +50,7 @@ class ShopItemActivity: AppCompatActivity(), ShopItemFragment.OnEditingFinishedL
             else -> throw RuntimeException("Unknown screen mode $screenMode")
         }
         supportFragmentManager.beginTransaction()
-            .replace(R.id.shop_item_container, fragment)
+            .replace(binding.shopItemContainer.id, fragment)
             .commit()
     }
 

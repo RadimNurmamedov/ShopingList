@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
+<layout>
+    <data>
+        <variable
+            name="shopItem"
+            type="com.lavalama.shopinglist.domain.ShopItem" />
+    </data>
 <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -27,7 +33,8 @@
             android:textColor="@color/white"
             android:textSize="16sp"
             android:textStyle="bold"
-            tools:text="Item1" />
+            tools:text="Item1"
+            android:text="@{shopItem.name}" />
 
         <TextView
             android:id="@+id/tv_count"
@@ -36,6 +43,8 @@
             android:textColor="@color/white"
             android:textSize="16sp"
             android:textStyle="bold"
-            tools:text="1"/>
+            tools:text="1"
+            android:text="@{String.valueOf(shopItem.count)}"/>
     </LinearLayout>
 </androidx.cardview.widget.CardView>
+</layout>
