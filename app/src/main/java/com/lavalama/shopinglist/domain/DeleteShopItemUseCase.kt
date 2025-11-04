@@ -3,7 +3,7 @@ package com.lavalama.shopinglist.domain
 class DeleteShopItemUseCase(
     private val shopListRepository: ShopListRepository
 ) {
-    fun deleteItem(shopItem: ShopItem) {
+    suspend fun deleteItem(shopItem: ShopItem) {
         shopListRepository.deleteShopItem(shopItem)
     }
 }

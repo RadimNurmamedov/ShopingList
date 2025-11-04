@@ -1,52 +1,42 @@
 package com.lavalama.shopinglist.data
 
+import android.app.Application
 import androidx.lifecycle.LiveData
+import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.map
 import com.lavalama.shopinglist.domain.ShopItem
 import com.lavalama.shopinglist.domain.ShopListRepository
 import kotlin.random.Random
 
-object ShopListRepositoryImpl: ShopListRepository {
-    private val shopList = mutableListOf<ShopItem>()
-    private val shopListLD = MutableLiveData<List<ShopItem>>()
+class ShopListRepositoryImpl(application: Application): ShopListRepository {
+    private val shopListDao = AppDatabase.getInstance(application).shopListDao()
+    private val mapper = ShopListMapper()
 
-    private var autoIncrement = 0
-
-    init {
-        for (i in 0 until 30){
-            val item = ShopItem(name = "Item $i", count = i, isEnable =  Random.nextBoolean())
-            addShopItem(item)
-        }
-    }
-    override fun addShopItem(shopItem: ShopItem) {
-        if (shopItem.id == ShopItem.UNDEFINED_ID){
-            shopItem.id = autoIncrement++
-        }
-        shopList.add(shopItem)
-        updateList()
+    override suspend fun addShopItem(shopItem: ShopItem) {
+        shopListDao.addShopItem(mapper.mapEntityToDbModel(shopItem))
     }
 
-    override fun deleteShopItem(shopItem: ShopItem) {
-        shopList.remove(shopItem)
-        updateList()
+    override suspend fun deleteShopItem(shopItem: ShopItem) {
+        shopListDao.deleteShopItem(shopItem.id)
     }
 
-    override fun editShopItem(shopItem: ShopItem) {
-        val oldItem = getShopItem(shopItem.id)
-        deleteShopItem(oldItem)
-        addShopItem(shopItem)
+    override suspend fun editShopItem(shopItem: ShopItem) {
+        shopListDao.addShopItem(mapper.mapEntityToDbModel(shopItem))
     }
 
-    override fun getShopItem(shopItemId: Int): ShopItem {
-        return shopList.find {
-            it.id == shopItemId
-        } ?: throw RuntimeException("Id $shopItemId not found")
+    override suspend fun getShopItem(shopItemId: Int): ShopItem {
+        val dbModel = shopListDao.getShopItem(shopItemId)
+        return mapper.mapDbModelToEntity(dbModel)
+
+//        return shopList.find {
+//            it.id == shopItemId
+//        } ?: throw RuntimeException("Id $shopItemId not found")
     }
 
     override fun getList(): LiveData<List<ShopItem>> {
-        return shopListLD
-    }
-    private fun updateList(){
-        shopListLD.value = shopList.toList()
+        return shopListDao.getShopList().map {
+            mapper.mapListDbModelToListEntity(it)
+        }
     }
 }
