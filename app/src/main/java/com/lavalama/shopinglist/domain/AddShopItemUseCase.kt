@@ -1,6 +1,8 @@
 package com.lavalama.shopinglist.domain
 
-class AddShopItemUseCase(
+import javax.inject.Inject
+
+class AddShopItemUseCase  @Inject constructor(
     private val shopListRepository: ShopListRepository
 ) {
     suspend fun addItem(shopItem: ShopItem){

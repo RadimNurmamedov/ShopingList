@@ -1,8 +1,9 @@
 package com.lavalama.shopinglist.data
 
 import com.lavalama.shopinglist.domain.ShopItem
+import javax.inject.Inject
 
-class ShopListMapper {
+class ShopListMapper @Inject constructor() {
 
     fun mapDbModelToEntity(shopItemDbModel: ShopItemDbModel): ShopItem{
         return ShopItem(

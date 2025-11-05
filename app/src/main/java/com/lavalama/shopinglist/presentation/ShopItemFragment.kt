@@ -7,14 +7,24 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewmodel.viewModelFactory
 import com.lavalama.shopinglist.databinding.FragmentShopItemBinding
+import com.lavalama.shopinglist.di.ApplicationComponent
 import com.lavalama.shopinglist.domain.ShopItem
+import javax.inject.Inject
 
 class ShopItemFragment(): Fragment() {
+
+    @Inject
+    lateinit var viewModelFactory: ViewModelFactory
 
     private lateinit var onEditingFinishedListener: OnEditingFinishedListener
 
     private lateinit var viewModel: ShopItemViewModel
+
+    private val component: ApplicationComponent by lazy{
+        (requireActivity().application as ShopListApp).component
+    }
 
     private var screenMode: String = MODE_UNKNOWN
     private var shopItemId: Int = ShopItem.UNDEFINED_ID
@@ -24,6 +34,7 @@ class ShopItemFragment(): Fragment() {
         get() = _binding ?: throw RuntimeException("FragmentShopItemBinding == null")
 
     override fun onAttach(context: Context) {
+        component.inject(this)
         super.onAttach(context)
         if (context is OnEditingFinishedListener){
             onEditingFinishedListener = context
@@ -47,7 +58,8 @@ class ShopItemFragment(): Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        viewModel = ViewModelProvider(this)[ShopItemViewModel::class.java]
+        viewModel = ViewModelProvider(this, viewModelFactory)[ShopItemViewModel::class.java]
+
         binding.viewModel = viewModel
         binding.lifecycleOwner = viewLifecycleOwner
 

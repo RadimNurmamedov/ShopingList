@@ -1,6 +1,8 @@
 package com.lavalama.shopinglist.domain
 
-class DeleteShopItemUseCase(
+import javax.inject.Inject
+
+class DeleteShopItemUseCase @Inject constructor(
     private val shopListRepository: ShopListRepository
 ) {
     suspend fun deleteItem(shopItem: ShopItem) {

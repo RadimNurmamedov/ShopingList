@@ -11,8 +11,10 @@ import com.lavalama.shopinglist.R
 import com.lavalama.shopinglist.databinding.ItemShopDisabledBinding
 import com.lavalama.shopinglist.databinding.ItemShopEnabledBinding
 import com.lavalama.shopinglist.domain.ShopItem
+import javax.inject.Inject
 
-class ShopListAdapter: ListAdapter<ShopItem, ShopItemViewHolder>(ShopItemDiffCallback()){
+class ShopListAdapter @Inject constructor():
+    ListAdapter<ShopItem, ShopItemViewHolder>(ShopItemDiffCallback()) {
 
     var onShopItemLongClickListener: ((ShopItem) -> Unit)? = null
     var onShopItemClickListener: ((ShopItem) -> Unit)? = null

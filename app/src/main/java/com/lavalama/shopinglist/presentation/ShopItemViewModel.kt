@@ -14,13 +14,13 @@ import com.lavalama.shopinglist.domain.ShopItem
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class ShopItemViewModel(application: Application): AndroidViewModel(application) {
-
-    private val repository = ShopListRepositoryImpl(application)
-    private val getShopItemUseCase = GetShopItemUseCase(repository)
-    private val editShopItemUseCase = EditShopItemUseCase(repository)
-    private val addShopItemUseCase = AddShopItemUseCase(repository)
+class ShopItemViewModel @Inject constructor(
+    private val getShopItemUseCase: GetShopItemUseCase,
+    private val editShopItemUseCase: EditShopItemUseCase,
+    private val addShopItemUseCase: AddShopItemUseCase
+): ViewModel() {
 
     private val _errorInputName = MutableLiveData<Boolean>()
     val errorInputName: LiveData<Boolean>
@@ -78,32 +78,37 @@ class ShopItemViewModel(application: Application): AndroidViewModel(application)
     private fun parseName(inputName: String?): String {
         return inputName?.trim() ?: ""
     }
+
     private fun parseCount(inputCount: String?): Int {
         return try {
             inputCount?.trim()?.toInt() ?: 0
-        } catch (e : Exception){
+        } catch (e: Exception) {
             0
         }
     }
-    private fun validateInput(name: String, count: Int): Boolean{
+
+    private fun validateInput(name: String, count: Int): Boolean {
         var result = true
-        if (name.isBlank()){
+        if (name.isBlank()) {
             result = false
             _errorInputName.value = true
         }
-        if (count <= 0){
+        if (count <= 0) {
             result = false
             _errorInputCount.value = true
         }
         return (result)
     }
-    fun resetErrorInputName(){
+
+    fun resetErrorInputName() {
         _errorInputName.value = false
     }
-    fun resetErrorInputCount(){
+
+    fun resetErrorInputCount() {
         _errorInputCount.value = false
     }
-    private fun finishWork(){
+
+    private fun finishWork() {
         _shouldCloseScreen.value = Unit
     }
 }

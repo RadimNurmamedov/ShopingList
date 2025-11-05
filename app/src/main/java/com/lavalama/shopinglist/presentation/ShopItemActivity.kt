@@ -14,11 +14,14 @@ import com.lavalama.shopinglist.domain.ShopItem
 class ShopItemActivity: AppCompatActivity(), ShopItemFragment.OnEditingFinishedListener {
     private var screenMode: String = MODE_UNKNOWN
     private var shopItemId: Int = ShopItem.UNDEFINED_ID
-    lateinit var binding: ActivityShopItemBinding
+
+    val binding: ActivityShopItemBinding by lazy{
+        ActivityShopItemBinding.inflate(layoutInflater)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityShopItemBinding.inflate(layoutInflater)
+//        binding = ActivityShopItemBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
         parseIntent()
